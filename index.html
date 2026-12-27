@@ -1,622 +1,286 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>A Little World for You 💗</title>
-
+<meta name="theme-color" content="#fff4f5">
+<title>Happy Birthday, Purva 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-
-:root {
-  --pink: #f5b9c9;
-  --rose: #b65d7b;
-  --cream: #fffaf5;
-  --text: #573c48;
-}
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  background: var(--cream);
-  overflow-x: hidden;
-}
-
-button { font: inherit; cursor: pointer; }
-
-.hero {
-  min-height: 100svh;
-  position: relative;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 70px 20px;
-  background:
-    radial-gradient(ellipse at 15% 20%, #ffe3e9 0, transparent 42%),
-    radial-gradient(ellipse at 85% 75%, #fce6d9 0, transparent 40%),
-    linear-gradient(145deg, #fff9f3, #fff0f5);
-}
-
-.eyebrow {
-  text-transform: uppercase;
-  letter-spacing: 4px;
-  font-size: 11px;
-  color: var(--rose);
-  font-weight: 700;
-}
-
-h1, h2, h3 {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-weight: 500;
-}
-
-.hero h1 {
-  font-size: clamp(42px, 8vw, 82px);
-  line-height: 1.12;
-  max-width: 800px;
-  margin: 22px 0;
-}
-
-.hero h1 em {
-  color: var(--rose);
-  font-weight: 500;
-}
-
-.subtitle {
-  max-width: 470px;
-  font-size: 16px;
-  line-height: 1.9;
-  color: #886a77;
-}
-
-.sun {
-  font-size: 65px;
-  animation: sunshine 4s ease-in-out infinite;
-  filter: drop-shadow(0 8px 15px #ffd9a8);
-}
-
-@keyframes sunshine {
-  0%, 100% { transform: translateY(0) rotate(-5deg); }
-  50% { transform: translateY(-10px) rotate(5deg); }
-}
-
-.primary-btn {
-  border: none;
-  background: var(--rose);
-  color: white;
-  padding: 15px 27px;
-  border-radius: 40px;
-  margin-top: 24px;
-  box-shadow: 0 8px 22px #b65d7b30;
-  transition: transform .25s, box-shadow .25s;
-}
-
-.primary-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px #b65d7b40;
-}
-
-.scroll-hint {
-  position: absolute;
-  bottom: 20px;
-  color: #a98292;
-  font-size: 12px;
-  letter-spacing: 1px;
-}
-
-main section {
-  padding: 90px 20px;
-  text-align: center;
-}
-
-.section-inner {
-  max-width: 850px;
-  margin: auto;
-}
-
-h2 {
-  font-size: clamp(32px, 5vw, 48px);
-  margin: 15px 0;
-}
-
-.description {
-  color: #917481;
-  line-height: 1.8;
-}
-
-.letter-section { background: #fff; }
-
-.envelope {
-  width: min(100%, 360px);
-  min-height: 210px;
-  margin: 35px auto 15px;
-  border: 1px solid #f0d3de;
-  border-radius: 15px;
-  background: linear-gradient(145deg, #fff2f6, #ffe2ec);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 30px;
-  transition: transform .3s;
-}
-
-.envelope:hover { transform: translateY(-5px); }
-
-.envelope .icon { font-size: 55px; }
-
-.envelope p { line-height: 1.7; }
-
-.letter {
-  max-width: 540px;
-  margin: 25px auto 0;
-  padding: 28px;
-  background: #fffaf4;
-  border-radius: 12px;
-  line-height: 2;
-  text-align: left;
-  white-space: pre-line;
-  animation: appear .5s ease;
-}
-
-.hidden { display: none !important; }
-
-.mood-section {
-  background: linear-gradient(150deg, #fff4f7, #fffaf3);
-}
-
-.moods {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
-  margin: 30px 0;
-}
-
-.mood {
-  border: 1px solid #efd8e1;
-  background: #fff;
-  border-radius: 18px;
-  padding: 16px 20px;
-  min-width: 100px;
-  color: var(--text);
-  transition: .2s;
-}
-
-.mood span {
-  display: block;
-  font-size: 28px;
-  margin-bottom: 7px;
-}
-
-.mood:hover, .mood.active {
-  background: #f7dce6;
-  border-color: #d89aaf;
-  transform: translateY(-3px);
-}
-
-.response {
-  max-width: 540px;
-  min-height: 100px;
-  margin: auto;
-  padding: 25px;
-  background: #fff;
-  border-radius: 16px;
-  line-height: 1.9;
-  box-shadow: 0 8px 35px #b65d7b0a;
-}
-
-.love-section { background: #fff; }
-
-.love-card {
-  margin: 30px auto;
-  padding: 35px 25px;
-  max-width: 530px;
-  background: #fff4f5;
-  border-radius: 20px;
-  border: 1px solid #f5e1e6;
-}
-
-.love-card .big-heart {
-  font-size: 45px;
-}
-
-.reason {
-  min-height: 85px;
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 23px;
-  line-height: 1.6;
-}
-
-.comfort-section {
-  background: #4c3a52;
-  color: #fff4f8;
-}
-
-.comfort-section .description { color: #dfcbdc; }
-.comfort-section .eyebrow { color: #f4b9cf; }
-
-.comfort-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin: 30px 0;
-}
-
-.comfort-buttons button {
-  padding: 13px 17px;
-  border: 1px solid #a68ba6;
-  background: transparent;
-  color: white;
-  border-radius: 30px;
-  transition: .2s;
-}
-
-.comfort-buttons button:hover {
-  background: #715c76;
-}
-
-.comfort-message {
-  max-width: 540px;
-  margin: auto;
-  line-height: 1.9;
-  font-size: 17px;
-  color: #ffe1ed;
-}
-
-footer {
-  background: #fff7f4;
-  text-align: center;
-  padding: 45px 20px;
-  line-height: 2;
-  color: #957482;
-}
-
-footer strong { color: var(--rose); }
-
-.floating-heart {
-  position: fixed;
-  bottom: -40px;
-  pointer-events: none;
-  z-index: 10;
-  animation: floatUp 4s ease-out forwards;
-}
-
-@keyframes floatUp {
-  0% { transform: translateY(0) rotate(0); opacity: 0; }
-  15% { opacity: .8; }
-  100% { transform: translateY(-105vh) rotate(40deg); opacity: 0; }
-}
-
-@keyframes appear {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@media (max-width: 500px) {
-  main section { padding: 65px 18px; }
-  .mood { min-width: 42%; }
-  .hero h1 { font-size: 47px; }
-}
+:root{--rose:#b95778;--rose-dark:#8f3e5d;--pink:#f8dce5;--blush:#fff2f4;--cream:#fffaf5;--ink:#523744;--muted:#927784;--plum:#443246;--gold:#d9aa69}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #d58aa5;outline-offset:4px}
+.serif,h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:500}
+.hero{min-height:100svh;position:relative;isolation:isolate;display:grid;place-items:center;text-align:center;padding:90px 22px 75px;overflow:hidden;background:radial-gradient(ellipse at 15% 20%,#ffe0e9 0,transparent 38%),radial-gradient(ellipse at 85% 72%,#f9e4d5 0,transparent 38%),linear-gradient(145deg,#fffaf5,#ffedf3)}
+.hero:before,.hero:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #e9b9c9;border-radius:50%;opacity:.35;z-index:-1}
+.hero:before{top:-120px;left:-90px;box-shadow:0 0 0 25px #f6d8e333,0 0 0 55px #f6d8e322}
+.hero:after{bottom:-160px;right:-100px;box-shadow:0 0 0 25px #f6d8e333,0 0 0 55px #f6d8e322}
+.hero-content{max-width:850px;animation:rise 1s ease both}
+.eyebrow{text-transform:uppercase;letter-spacing:3.5px;font-size:10px;font-weight:700;color:var(--rose);display:inline-flex;align-items:center;gap:10px}
+.eyebrow:before,.eyebrow:after{content:"";height:1px;width:25px;background:#dba4b7}
+.hero h1{font-size:clamp(48px,9vw,94px);line-height:1.04;margin:24px 0 18px;letter-spacing:-1.8px}
+.hero h1 em{color:var(--rose);font-weight:500}
+.hero-copy{max-width:550px;margin:0 auto;color:var(--muted);line-height:1.9;font-size:15px}
+.hero-bloom{font-size:54px;display:block;margin-bottom:20px;filter:drop-shadow(0 8px 16px #e6a2b966);animation:bob 4s ease-in-out infinite}
+.primary,.secondary{border:0;border-radius:50px;padding:14px 23px;transition:.25s;display:inline-flex;align-items:center;justify-content:center;gap:9px}
+.primary{background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:white;box-shadow:0 10px 25px #a94e6e30}
+.primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px #a94e6e44}
+.secondary{background:#fff;border:1px solid #efd5df;color:var(--rose-dark)}
+.hero .primary{margin-top:28px}
+.scroll{position:absolute;bottom:24px;font-size:10px;letter-spacing:2px;color:#a88693}
+main section{padding:88px 20px;text-align:center}
+.inner{max-width:900px;margin:auto}
+h2{font-size:clamp(34px,5vw,52px);line-height:1.12;margin:15px 0}
+.desc{max-width:600px;margin:0 auto;color:var(--muted);line-height:1.85;font-size:14px}
+.birthday-note{background:#fff}
+.letter-wrap{max-width:640px;margin:35px auto 0}
+.envelope{width:min(100%,390px);min-height:190px;border:1px solid #efd2dd;border-radius:20px;background:linear-gradient(145deg,#fff6f8,#ffe5ed);padding:30px;box-shadow:0 15px 45px #8e4a6410;transition:.3s}
+.envelope:hover{transform:translateY(-5px) rotate(-.5deg)}
+.envelope .icon{display:block;font-size:48px;margin-bottom:10px}
+.envelope p{color:var(--muted);margin-bottom:0;font-size:13px}
+.letter{margin:24px auto 0;padding:34px 32px;background:#fffaf4;border:1px solid #f2e5d8;border-radius:18px;text-align:left;line-height:2;white-space:pre-line;box-shadow:0 15px 40px #6e48500b;animation:rise .5s ease}
+.hidden{display:none!important}
+.mood-section{background:linear-gradient(145deg,#fff2f6,#fffaf4)}
+.moods{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0}
+.mood{min-width:112px;padding:16px 18px;border:1px solid #efd8e1;background:#fff;border-radius:18px;color:var(--ink);transition:.2s}
+.mood span{display:block;font-size:27px;margin-bottom:7px}
+.mood:hover,.mood.active{background:#f8dce5;border-color:#d89aaf;transform:translateY(-3px)}
+.response{max-width:570px;min-height:90px;margin:auto;padding:24px;background:#fff;border-radius:18px;line-height:1.9;box-shadow:0 10px 35px #b65d7b0d;color:#765665}
+.love-section{background:#fff}
+.love-card{max-width:570px;margin:32px auto 0;padding:35px 25px;background:linear-gradient(145deg,#fff4f6,#fff9f3);border:1px solid #f3e0e6;border-radius:24px}
+.big-heart{font-size:45px;animation:heartbeat 1.8s infinite}
+.reason{min-height:90px;display:grid;place-items:center;font:23px/1.6 "Playfair Display",Georgia,serif;margin:12px auto}
+.comfort-section{background:radial-gradient(ellipse at top,#69546a,var(--plum));color:#fff5f8}
+.comfort-section .eyebrow{color:#f6c4d5}.comfort-section .eyebrow:before,.comfort-section .eyebrow:after{background:#b98a9e}
+.comfort-section .desc{color:#dfcbdc}
+.comfort-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:30px 0}
+.comfort-buttons button{padding:13px 17px;border:1px solid #a68ba6;background:#ffffff0a;color:white;border-radius:30px;transition:.2s}
+.comfort-buttons button:hover{background:#ffffff20;transform:translateY(-2px)}
+.comfort-message{max-width:570px;margin:auto;min-height:80px;line-height:1.9;font-size:16px;color:#ffe1ed}
+.cake-section{background:linear-gradient(145deg,#fff9f3,#ffedf3)}
+.cake-stage{max-width:570px;margin:35px auto 0;padding:36px 20px 28px;background:#ffffffb8;border:1px solid #f0dbe2;border-radius:25px}
+.cake{position:relative;width:190px;height:145px;margin:38px auto 18px}
+.cake-top{position:absolute;top:30px;left:18px;width:154px;height:38px;border-radius:50%;background:#ffe4ed;border:3px solid #d98ca6;z-index:3}
+.cake-body{position:absolute;top:48px;left:20px;width:150px;height:75px;border-radius:8px 8px 18px 18px;background:repeating-linear-gradient(90deg,#f3b5c9 0 22px,#f9d4df 22px 44px);border:3px solid #d98ca6;z-index:2}
+.cake-plate{position:absolute;bottom:3px;left:0;width:190px;height:17px;border-radius:50%;background:#e9c7d1}
+.candle{position:absolute;top:0;left:92px;width:8px;height:40px;background:repeating-linear-gradient(0deg,#fff 0 7px,#d78da6 7px 14px);border-radius:3px;z-index:4}
+.flame{position:absolute;top:-22px;left:-3px;width:14px;height:20px;background:radial-gradient(ellipse at 50% 70%,#fff7b1 0 20%,#ffbd54 45%,#f07848 75%);border-radius:60% 40% 60% 40%;transform:rotate(8deg);filter:drop-shadow(0 0 8px #ffbd54);animation:flicker .5s infinite alternate}
+.cake-stage.blown .flame{display:none}
+.cake-hint{font-size:13px;color:var(--muted);line-height:1.8}
+.cake-message{min-height:30px;margin-top:14px;color:var(--rose-dark);font-family:"Playfair Display",serif;font-size:22px}
+footer{text-align:center;padding:50px 20px;background:#fff7f4;color:#987986;line-height:2}
+footer strong{color:var(--rose)}
+.floating{position:fixed;bottom:-35px;pointer-events:none;z-index:20;animation:floatUp 4s ease-out forwards}
+.confetti{position:fixed;top:-15px;width:8px;height:13px;z-index:100;pointer-events:none;animation:fall 3.5s linear forwards}
+.birthday-overlay{position:fixed;inset:0;z-index:200;background:radial-gradient(circle at center,#fff4f6f7,#483348f5);display:grid;place-items:center;padding:24px;text-align:center;transition:opacity .7s,visibility .7s}
+.birthday-overlay.closed{opacity:0;visibility:hidden;pointer-events:none}
+.overlay-card{max-width:520px;color:#fff7fa;animation:rise .8s ease}
+.overlay-card .sparkle{font-size:52px}
+.overlay-card h2{font-size:clamp(38px,8vw,65px);margin:18px 0}
+.overlay-card p{color:#f0dce5;line-height:1.9}
+.overlay-card .primary{background:#fff;color:var(--rose-dark);margin-top:15px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bob{50%{transform:translateY(-9px) rotate(5deg)}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.13)}30%{transform:scale(1)}}
+@keyframes flicker{to{transform:translateY(-3px) scale(.9);opacity:.85}}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.85}100%{transform:translateY(-105vh) rotate(45deg);opacity:0}}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(720deg);opacity:.2}}
+@media(max-width:520px){main section{padding:68px 18px}.hero h1{font-size:52px}.mood{min-width:42%;padding:14px 10px}.letter{padding:25px 21px}.cake-stage{padding-inline:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
+<div class="birthday-overlay" id="birthdayOverlay">
+  <div class="overlay-card">
+    <div class="sparkle">✨ 🎀 ✨</div>
+    <div class="eyebrow" style="color:#f6c4d5">A little surprise has arrived</div>
+    <h2>It's your day,<br><em style="color:#f4b6cb">Purva!</em></h2>
+    <p>Someone has been waiting to remind you how wonderful you are. Ready to open your birthday surprise?</p>
+    <button class="primary" onclick="beginBirthday()">Open your surprise 💗</button>
+  </div>
+</div>
 
-<!-- MORNING SCREEN -->
-<header class="hero">
-  <div class="sun">☀️</div>
-  <div class="eyebrow">A little something, just for you</div>
-
-  <h1>Good morning,<br><em id="herName">my sunshine</em> 💗</h1>
-
-  <p class="subtitle">
-    A new day has arrived, and somewhere in this big world,
-    someone (ofc me 🥹) is wishing you the gentlest morning and the
-    happiest little moments ☀️.
-  </p>
-
-  <button class="primary-btn" onclick="openLetter()">
-    I have something for you 💌
-  </button>
-
-  <div class="scroll-hint">MADE WITH LOVE · JUST FOR YOU ↓</div>
+<header class="hero" id="top">
+  <div class="hero-content">
+    <span class="hero-bloom">🌷</span>
+    <div class="eyebrow">A little world, made just for you</div>
+    <h1>Happy Birthday,<br><em id="herName">my sunshine</em> 💗</h1>
+    <p class="hero-copy">Today, the world gets to celebrate the day you arrived in it. And I get another reason to tell you how lucky I feel to know you. I hope this little corner makes you smile.</p>
+    <button class="primary" onclick="document.getElementById('birthdayNote').scrollIntoView({behavior:'smooth'})">Your birthday letter awaits 💌</button>
+  </div>
+  <div class="scroll">MADE WITH LOVE · SCROLL A LITTLE ↓</div>
 </header>
 
 <main>
+<section class="birthday-note" id="birthdayNote">
+  <div class="inner">
+    <div class="eyebrow">Written especially for you</div>
+    <h2>A letter for the birthday girl</h2>
+    <p class="desc">Some feelings deserve more than a text message. So here's a little letter, from me to you.</p>
+    <div class="letter-wrap">
+      <button class="envelope" onclick="toggleLetter()" id="envelope" aria-expanded="false">
+        <span class="icon">💌</span><strong>Open your birthday letter</strong>
+        <p>Go on, it's all yours. Tap to unfold a little love.</p>
+      </button>
+      <article class="letter hidden" id="letter">Happy Birthday, my love. 💗
 
-<!-- LOVE LETTER -->
-<section class="letter-section" id="letterSection">
-  <div class="section-inner">
-    <div class="eyebrow">A little letter from me</div>
-    <h2>Something I want you to know</h2>
-    <p class="description">
-      No special occasion needed. You deserve love on ordinary days, too.
-    </p>
+Today is all about celebrating you — your smile, your heart, your little quirks, and all the things that make you wonderfully, unapologetically YOU.
 
-    <button class="envelope" onclick="toggleLetter()" id="envelope">
-      <span class="icon">💌</span>
-      <strong>You've got a letter</strong>
-      <p>Tap here to open your little surprise</p>
-    </button>
+If I could give you one thing today, it would be the ability to see yourself through my eyes. Maybe then you'd understand just how special you are to me (along with a lot of cash & cars 😁).
 
-    <article class="letter hidden" id="letter">
-      Good morning, my love. 💗
+I hope this new year of your life brings you the kind of happiness that stays, the kind of peace that feels like home, and countless little moments that make you smile for no reason.
 
-      If I could give you one thing today, it would be the ability
-      to see yourself through my eyes along with a lot of cash & 
-      cars 😁.
+I wish I could be right there to celebrate with you, make you laugh, and remind you in person how much you mean to me. But until I can, I made you this tiny world — a place where you can always find a little reminder that someone is rooting for you.
 
-      Maybe then you'd understand how special you are, how much
-      your smile means, and how even the smallest things about
-      you can make my day better and how much I want us to 
-      spend time together but do not worry I will make that 
-      happen too very soon😘.
+Keep being my sunshine. Take care of that beautiful heart, eat something delicious, laugh loudly, dream ridiculously big, and never forget how loved you are.
 
-      But till then you have to take care of that beautiful heart of yours, drink some
-      water, eat something nice, and remember to give yourself
-      the same kindness you give to everyone else.
+Happy birthday once again, Purva. Here's to you, and to all the beautiful chapters still waiting for you.
 
-      Whatever today brings, I hope you find a reason to smile.
-
-      And if you don't, I hope this little corner of the internet
-      can be one.
-
-      Also, You don't have to be perfect today. You don't have to
-      have everything figured out. Just be yourself.
-
-      I'm rooting for you. Always. ❤️😘
-      
-      Yours only, with all my love.
-    </article>
+Yours only, with all my love. ❤️😘</article>
+    </div>
   </div>
 </section>
 
-<!-- MOOD CHECK-IN -->
 <section class="mood-section">
-  <div class="section-inner">
-    <div class="eyebrow">Let's check in with your heart</div>
-    <h2>How are you feeling today?</h2>
-    <p class="description">
-      There's no wrong answer. Choose whatever feels like you right now.
-    </p>
-
+  <div class="inner">
+    <div class="eyebrow">A little check-in</div><h2>How is the birthday girl feeling?</h2>
+    <p class="desc">Whatever the answer, you deserve a day that feels gentle, joyful, and completely yours.</p>
     <div class="moods">
-      <button class="mood" onclick="chooseMood('happy', this)">
-        <span>😊</span>Happy
-      </button>
-      <button class="mood" onclick="chooseMood('sad', this)">
-        <span>🥺</span>A little sad
-      </button>
-      <button class="mood" onclick="chooseMood('tired', this)">
-        <span>😴</span>Tired
-      </button>
-      <button class="mood" onclick="chooseMood('stressed', this)">
-        <span>😣</span>Stressed
-      </button>
-      <button class="mood" onclick="chooseMood('loved', this)">
-        <span>🥰</span>Feeling loved
-      </button>
+      <button class="mood" onclick="chooseMood('happy',this)"><span>😊</span>Happy</button>
+      <button class="mood" onclick="chooseMood('emotional',this)"><span>🥹</span>Emotional</button>
+      <button class="mood" onclick="chooseMood('sleepy',this)"><span>😴</span>Sleepy</button>
+      <button class="mood" onclick="chooseMood('queen',this)"><span>👑</span>Birthday queen</button>
+      <button class="mood" onclick="chooseMood('loved',this)"><span>🥰</span>Feeling loved</button>
     </div>
-
-    <div class="response" id="moodResponse" aria-live="polite">
-      Your feelings matter. Tell me how you're doing, sweetheart. 🌷
-    </div>
+    <div class="response" id="moodResponse" aria-live="polite">Choose one, birthday girl. Your feelings matter — even on your special day. 🌷</div>
   </div>
 </section>
 
-<!-- REASONS I LOVE YOU -->
 <section class="love-section">
-  <div class="section-inner">
-    <div class="eyebrow">A tiny reminder</div>
-    <h2>Reasons I love you</h2>
-    <p class="description">
-      There are so many. Here's one little reminder at a time.
-    </p>
-
+  <div class="inner">
+    <div class="eyebrow">A never-ending list</div><h2>Reasons I love you</h2>
+    <p class="desc">One little reminder at a time. And no, this list is nowhere near complete.</p>
     <div class="love-card">
       <div class="big-heart">💗</div>
-      <div class="reason" id="reason">
-        The way you make ordinary moments feel special.
-      </div>
-      <button class="primary-btn" onclick="newReason()">
-        Tell me another reason ✨
-      </button>
+      <div class="reason" id="reason">VADA SAMBAR 😋</div>
+      <button class="primary" onclick="newReason()">One more reason, please ✨</button>
     </div>
   </div>
 </section>
 
-<!-- COMFORT CORNER -->
-<section class="comfort-section">
-  <div class="section-inner">
-    <div class="eyebrow">For whenever you need it</div>
-    <h2>A little corner just for you 🌙</h2>
-    <p class="description">
-      Whatever kind of day you're having, choose what your heart needs.
-    </p>
+<section class="cake-section">
+  <div class="inner">
+    <div class="eyebrow">Make a little wish</div><h2>A cake, just for you 🎂</h2>
+    <p class="desc">Close your eyes, make your biggest wish, and tap the candle to blow it out. I hope it comes true.</p>
+    <div class="cake-stage" id="cakeStage">
+      <div class="cake" aria-label="A pink birthday cake with one candle">
+        <div class="candle"><div class="flame" id="flame"></div></div>
+        <div class="cake-top"></div><div class="cake-body"></div><div class="cake-plate"></div>
+      </div>
+      <button class="primary" id="blowButton" onclick="blowCandle()">Blow out the candle 🌬️</button>
+      <div class="cake-message" id="cakeMessage" aria-live="polite"></div>
+      <p class="cake-hint">Psst… don't forget to make a wish first. 🤫</p>
+    </div>
+  </div>
+</section>
 
+<section class="comfort-section">
+  <div class="inner">
+    <div class="eyebrow">For every kind of day</div><h2>Your little comfort corner 🌙</h2>
+    <p class="desc">Even after your birthday, whenever you need a hug, a laugh, or a reminder, this little corner is here.</p>
     <div class="comfort-buttons">
       <button onclick="comfort('hug')">I need a hug 🫂</button>
       <button onclick="comfort('laugh')">Make me smile 🌻</button>
       <button onclick="comfort('confidence')">I need courage 🦋</button>
       <button onclick="comfort('love')">Tell me you love me 💌</button>
     </div>
-
-    <div class="comfort-message" id="comfortMessage" aria-live="polite">
-      Whatever you need today, it's okay to need it. ❤️
-    </div>
+    <div class="comfort-message" id="comfortMessage" aria-live="polite">Whatever you need today, it's okay to need it. ❤️</div>
   </div>
 </section>
-
 </main>
-
 <footer>
-  <div style="font-size: 30px;">🌷</div>
-  <p>Created with <strong>love</strong>, just for you.</p>
-  <p>Of all the places in the world, I'm glad our paths crossed.</p>
-  <small>One little website. A million little feelings. 💗</small>
+  <div style="font-size:32px">🌷</div>
+  <p>Made with <strong>all my love</strong>, just for you.</p>
+  <p>Of all the people in this world, I'm so glad I found you.</p>
+  <small>One little website. A million little feelings. Happy Birthday, Purva. 💗</small>
 </footer>
 
 <script>
-// ==========================================
-// PERSONALIZE YOUR WEBSITE HERE
-// ==========================================
-
-const GIRLFRIEND_NAME = "my PURVA";
-
-// Change this to her name or nickname.
+const GIRLFRIEND_NAME = "Purva";
 document.getElementById("herName").textContent = GIRLFRIEND_NAME;
 
-// ==========================================
-// LOVE LETTER
-// ==========================================
-
-function openLetter() {
-  document.getElementById("letterSection")
-    .scrollIntoView({ behavior: "smooth" });
-
-  setTimeout(() => {
-    const letter = document.getElementById("letter");
-    const envelope = document.getElementById("envelope");
-
-    letter.classList.remove("hidden");
-    envelope.querySelector("strong").textContent = "Your letter is open 💗";
-    envelope.querySelector("p").textContent = "A little love, written for you.";
-    envelope.querySelector(".icon").textContent = "💖";
-  }, 450);
+function beginBirthday(){
+  document.getElementById("birthdayOverlay").classList.add("closed");
+  confettiBurst();
+  setTimeout(()=>document.getElementById("birthdayNote").scrollIntoView({behavior:"smooth"}),450);
 }
-
-function toggleLetter() {
-  const letter = document.getElementById("letter");
+function toggleLetter(){
+  const letter=document.getElementById("letter"),button=document.getElementById("envelope");
+  const opening=letter.classList.contains("hidden");
   letter.classList.toggle("hidden");
+  button.setAttribute("aria-expanded",String(opening));
+  button.querySelector("strong").textContent=opening?"Your letter is open 💗":"Open your birthday letter";
+  button.querySelector(".icon").textContent=opening?"💖":"💌";
 }
-
-// ==========================================
-// MOOD RESPONSES
-// ==========================================
-
-const moodMessages = {
-  happy: "That makes me happy, too! 🥰 I hope today gives you a hundred tiny reasons to smile. Enjoy these moments, sweetheart. You deserve all this happiness and more. 🌷",
-
-  sad: "Hey, sweetheart. 🫂 You don't have to pretend to be okay. It's okay to have difficult days. Take your time, breathe, and be gentle with yourself. You don't need to solve everything right now. Sending you the biggest virtual hug. ❤️ and remember you can call me anytime",
-
-  tired: "My sleepy sunshine. ☁️ You don't have to conquer the entire world today. Take things one step at a time, rest when you can, drink some water, and please take care of yourself. You matter more than your to-do list and we can push past our limits together. 💗",
-
-  stressed: "Take a slow breath with me, love. Inhale... and exhale. 🌸 You only need to deal with one thing at a time. You don't have to figure everything out this very second. Give yourself a little grace. You've got this, and it's okay to ask for help, too.",
-
-  loved: "GOOD! Because you deserve to feel loved, not just today but on the ordinary Tuesdays, the messy days, and every little moment in between. 💖 Here's another reminder: you're someone worth celebrating, exactly as you are my kuchu puchu.😘"
+const moodMessages={
+ happy:"That makes me so happy! 🥰 I hope today gives you a hundred tiny reasons to smile. Enjoy every second, sweetheart. You deserve all this happiness and more. 🌷",
+ emotional:"Awww, come here. 🫂 I hope they're happy tears. You are cherished more than you know, today and on every ordinary day too. ❤️",
+ sleepy:"My sleepy sunshine! ☁️ I officially prescribe cake, cuddles, absolutely no stress, and a little more sleep. Today, you get to be spoiled. 💗",
+ queen:"AS YOU SHOULD! 👑 The birthday queen deserves the royal treatment: the best food, the biggest smiles, and all the love in the universe. Make this day yours!",
+ loved:"GOOD! Because you deserve to feel loved — not just today, but on the ordinary Tuesdays, the messy days, and every little moment in between. My kuchu puchu. 😘"
 };
-
-function chooseMood(mood, button) {
-  document.querySelectorAll(".mood").forEach(item => {
-    item.classList.remove("active");
-  });
-
-  button.classList.add("active");
-
-  const response = document.getElementById("moodResponse");
-  response.style.animation = "none";
-  void response.offsetWidth;
-  response.style.animation = "appear .5s ease";
-  response.textContent = moodMessages[mood];
+function chooseMood(mood,button){
+ document.querySelectorAll(".mood").forEach(item=>item.classList.remove("active"));button.classList.add("active");
+ const el=document.getElementById("moodResponse");el.textContent=moodMessages[mood];reappear(el);
 }
-
-// ==========================================
-// REASONS I LOVE YOU
-// Replace these with REAL things about her!
-// ==========================================
-
-const reasons = [
-  "VADA SAMBAR 😋",
-  "Your smile can brighten the dullest of days. ☀️",
-  "The way you make ordinary moments feel special. 💗",
-  "The way you have your own unique perspective on the world. 🌷",
-  "Because I can be myself around you.",
-  "The sound of your laughter. It's a favorite of mine. 🎶",
-  "Because you make me want to become a better person.",
-  "The little details about you that only I might notice. 💌",
-  "Because being with you makes time feel different.",
-  "Because you deserve kindness even when you don't feel your best.",
-  "And because, out of all the people I could know, I get to know you. ❤️",
-  "Saare reasons aaj hi dekhoge 😂, baaki k kabhi or dunga ❣️"
+const reasons=[
+ "VADA SAMBAR 😋",
+ "Your smile can brighten the dullest of days. ☀️",
+ "The way you make ordinary moments feel special. 💗",
+ "Your own unique perspective on the world. 🌷",
+ "Because I can be myself around you.",
+ "The sound of your laughter. It's a favourite of mine. 🎶",
+ "Because you make me want to become a better person.",
+ "The little details about you that only I might notice. 💌",
+ "Because being with you makes time feel different.",
+ "Because you deserve kindness even when you don't feel your best.",
+ "And because, out of all the people I could know, I get to know you. ❤️",
+ "Saare reasons aaj hi dekhoge 😂, baaki kabhi aur dunga ❣️"
 ];
-
-let lastReason = -1;
-
-function newReason() {
-  let index;
-
-  do {
-    index = Math.floor(Math.random() * reasons.length);
-  } while (reasons.length > 1 && index === lastReason);
-
-  lastReason = index;
-
-  const element = document.getElementById("reason");
-  element.style.animation = "none";
-  void element.offsetWidth;
-  element.style.animation = "appear .5s ease";
-  element.textContent = reasons[index];
-
-  burstHearts();
+let lastReason=-1;
+function newReason(){
+ let index;do{index=Math.floor(Math.random()*reasons.length)}while(reasons.length>1&&index===lastReason);
+ lastReason=index;const el=document.getElementById("reason");el.textContent=reasons[index];reappear(el);burstHearts();
 }
-
-// ==========================================
-// COMFORT CORNER
-// ==========================================
-
-const comfortMessages = {
-  hug: "Imagine the warmest, safest hug in the world. 🫂 No advice, no pressure, no expectations. Just a moment to breathe and feel held. You don't have to carry everything alone 🫂",
-
-  laugh: "Call me 🤙, I will give my brand new plan to become a billionare 😁",
-
-  confidence: "Listen, you are allowed to be a beginner. You are allowed to make mistakes, change your mind, and try again. 🌻 Your worth isn't measured by one bad day or someone else's opinion. Take your next little step. That's enough for now because consistency always bests talent hardwork or smartwork.💪",
-
-  love: "If I could be there right now, I'd hold your hand and remind you that you're important to me. 💗 You don't have to earn kindness by being productive, cheerful, or perfect. You deserve tenderness just because you're a person with a heart."
+const comfortMessages={
+ hug:"Imagine the warmest, safest hug in the world. 🫂 No advice, no pressure, no expectations. Just a moment to breathe and feel held. You don't have to carry everything alone.",
+ laugh:"Call me 🤙. I will present my brand-new, highly confidential plan to become a billionaire. Phase one: VADA SAMBAR. 😁",
+ confidence:"You are allowed to be a beginner, make mistakes, change your mind, and try again. 🌻 Your worth isn't measured by one bad day or someone else's opinion. Keep going, one little step at a time. 💪",
+ love:"If I could be there right now, I'd hold your hand and remind you that you're important to me. 💗 You don't have to earn kindness by being productive, cheerful, or perfect. You deserve it simply because you're you."
 };
-
-function comfort(type) {
-  const element = document.getElementById("comfortMessage");
-  element.style.animation = "none";
-  void element.offsetWidth;
-  element.style.animation = "appear .5s ease";
-  element.textContent = comfortMessages[type];
-
-  burstHearts();
+function comfort(type){const el=document.getElementById("comfortMessage");el.textContent=comfortMessages[type];reappear(el);burstHearts()}
+function reappear(el){el.style.animation="none";void el.offsetWidth;el.style.animation="rise .5s ease"}
+function burstHearts(){
+ const symbols=["💗","💕","♡","🌸","✨"];
+ for(let i=0;i<12;i++){const item=document.createElement("span");item.className="floating";item.textContent=symbols[Math.floor(Math.random()*symbols.length)];item.style.left=Math.random()*100+"vw";item.style.fontSize=(14+Math.random()*18)+"px";item.style.animationDuration=(3+Math.random()*2)+"s";document.body.appendChild(item);item.addEventListener("animationend",()=>item.remove())}
 }
-
-// ==========================================
-// FLOATING HEART ANIMATION
-// ==========================================
-
-function burstHearts() {
-  const symbols = ["💗", "💕", "♡", "🌸", "✨"];
-
-  for (let i = 0; i < 12; i++) {
-    const heart = document.createElement("span");
-    heart.className = "floating-heart";
-    heart.textContent =
-      symbols[Math.floor(Math.random() * symbols.length)];
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.fontSize = (14 + Math.random() * 18) + "px";
-    heart.style.animationDuration = (3 + Math.random() * 2) + "s";
-
-    document.body.appendChild(heart);
-    heart.addEventListener("animationend", () => heart.remove());
-  }
+function confettiBurst(){
+ const symbols=["💗","✨","🌸","🎀","💕"];
+ for(let i=0;i<100;i++){const bit=document.createElement("span");bit.className="confetti";bit.textContent=symbols[Math.floor(Math.random()*symbols.length)];bit.style.left=Math.random()*100+"vw";bit.style.setProperty("--drift",(Math.random()*180-90)+"px");bit.style.animationDelay=(Math.random()*.9)+"s";bit.style.fontSize=(10+Math.random()*13)+"px";document.body.appendChild(bit);bit.addEventListener("animationend",()=>bit.remove())}
+}
+function blowCandle(){
+ const stage=document.getElementById("cakeStage");
+ if(stage.classList.contains("blown"))return;
+ stage.classList.add("blown");
+ document.getElementById("cakeMessage").textContent="May your sweetest wish find its way to you. 💗";
+ document.getElementById("blowButton").textContent="Wish sent into the universe ✨";
+ confettiBurst();burstHearts();
 }
 </script>
-
 </body>
 </html>
